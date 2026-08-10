@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - A Personal finanse Tracker </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+
+        <div class="app-header">
+            <div class="brand"><i class="fas fa-wallet"></i>Expense Tracker</div>
+            <div class="header-actions">
+                <button class="theme-btn" id="themeToggle"><i class="fas fa-moon" id="themeIcon"></i></button>
+                <button id="clearAllBtn"><i class="fas fa-trash-alt"></i><span>Clear</span></button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Balance</div>
+                <div class="stat-value balance" id="totalBalance">0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Income</div>
+                <div class="stat-value income" id="totalIncome">0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Expenses</div>
+                <div class="stat-value expense" id="totalExpenses">0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Transaction</div>
+                <div class="stat-value " id="TransactionCount" style="color: var(--text);">00</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="left-col">
+                <div class="add-form">
+                    <h3><i class="fas fa-plus-circle" style="color: var(--accent);"></i>Add Transaction</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="descInput" placeholder="e.g. Greceries">
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" id="amountInput" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="categorySelect">
+                                <option value="Food">&#127835; Food</option>
+                                <option value="Transport">&#128663; Transport</option>
+                                <option value="Shopping">&#128722; Shopping</option>
+                                <option value="Bills">&#129534; Bills</option>
+                                <option value="Entertainment">&#127917; Entertainment</option>
+                                <option value="Health">&#9960; Health</option>
+                                <option value="Education">&#128218; Education</option>
+                                <option value="Salary">&#128181; Salary</option>
+                                <option value="Other"> &#128204; Other</option>
+                            </select>
+                        </div>
+                        <button class="btn-add" id="addBtn"><i class="fas fa-plus"></i>Add</button>
+                    </div>
+                    <div style="display:flex; gap:12px; margin-top:10px; flex-wrap:wrap;">
+                        <label style="display: flex; align-items: center; gap: 6px; font-size:14px; cursor:pointer;">
+                            <input type="radio" name="type" value="expense" checked>Expense
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 6px; font-size:14px; cursor:pointer;">
+                            <input type="radio" name="type" value="income" >Income
+                        </label>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3><i class="fas fa-chart-pie" style="color:var(--accent);"></i>Spending by category</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+          <div class="right-col">
+            <div class="expenses-header">
+                <h3><i class="fas fa-list"style='color:var(--accent)'></i>Transaction</h3>
+                <div class="filter-group">
+                    <select name="" id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="Food">&#127835; Food</option>
+                        <option value="Transport">&#128663; Tranasport</option>
+                        <option value="Shopping">&#128722; Shopping</option>
+                        <option value="Bills">&#129534; Bills</option>
+                        <option value="Entertainment">&#127917; Entertainment</option>
+                        <option value="Health">&#9960; Health</option>
+                        <option value="Education">&#128218; Education</option>
+                        <option value="Salary">&#128181; Salary</option>
+                        <option value="Other"> &#128204; Other</option>
+                    </select>
+
+                    <select name="" id="filterType">
+                        <option value="all">All</option>
+                        <option value="expense">Expenses</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="expenses-list" id="expensesList">
+                <div class="no-expenses">Not Transaction yet. Add your first expense!</div>
+            </div>
+          </div>  
+        </div>
+
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js" integrity="sha512-ElRFoEQdI5Ht6kZvyzXhYG9NqjtkmlkfYk0wr6wHxU9JEHakS7UJZNeml5ALk+8IKlU6jDgMabC3vkumRokgJA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="App.js"></script>   
+</body>
+</html>
